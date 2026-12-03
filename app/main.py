@@ -7,9 +7,11 @@ from collections import defaultdict, deque
 from pathlib import Path
 from typing import Any, Optional
 
+import yaml
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.agent import ask_agent, generate_summary
@@ -34,7 +36,11 @@ from app.schemas import AlertActionRequest, AskRequest
 load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+STATIC_DIR = ROOT_DIR / "app" / "static"
 KEYFRAMES_DIR = ROOT_DIR / "data" / "keyframes"
+ZONES_PATH = ROOT_DIR / "config" / "zones.yaml"
+
+STATIC_DIR.mkdir(parents=True, exist_ok=True)
 KEYFRAMES_DIR.mkdir(parents=True, exist_ok=True)
 
 ASK_RATE_LIMIT_PER_MIN = int(os.getenv("ASK_RATE_LIMIT_PER_MIN", "10"))
@@ -42,7 +48,7 @@ _ASK_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
 
 app = FastAPI(
     title="Drone Security Analyst Agent",
-    version="0.4.0",
+    version="0.5.0",
     description="Structured drone security logs, coverage-aware entity memory, rules engine, and cited Q&A.",
 )
 
@@ -54,6 +60,7 @@ app.add_middleware(
 )
 
 app.mount("/keyframes", StaticFiles(directory=str(KEYFRAMES_DIR)), name="keyframes")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 
 def _check_rate_limit(request: Request) -> None:
@@ -80,24 +87,9 @@ def startup() -> None:
     init_db()
 
 
-@app.get("/")
-def root() -> dict[str, Any]:
-    return {
-        "service": "Drone Security Analyst Agent",
-        "status": "running",
-        "endpoints": [
-            "/health",
-            "/frames",
-            "/entities",
-            "/alerts",
-            "/summary",
-            "/ask",
-            "/traces",
-            "/stats",
-            "/telemetry",
-            "/docs",
-        ],
-    }
+@app.get("/", include_in_schema=False)
+def dashboard() -> FileResponse:
+    return FileResponse(STATIC_DIR / "index.html")
 
 
 @app.get("/health")
@@ -110,6 +102,14 @@ def health() -> dict[str, Any]:
         "timezone": os.getenv("TIMEZONE", "Asia/Kolkata"),
         "counts": counts,
     }
+
+
+@app.get("/zones")
+def get_zones() -> dict[str, Any]:
+    if not ZONES_PATH.exists():
+        return {"zones": {}}
+    raw = yaml.safe_load(ZONES_PATH.read_text(encoding="utf-8")) or {}
+    return {"zones": raw.get("zones", {})}
 
 
 @app.get("/frames")
@@ -197,13 +197,14 @@ def get_summary(source: Optional[str] = Query(default=None)) -> dict[str, Any]:
         summaries = get_summaries(conn, source=source)
         all_sources = get_db_counts(conn)["sources"]
 
-    # Lazily generate if a source exists without a cached summary yet
-    missing = [source] if (source and source in all_sources and source not in summaries) else [
-        s for s in all_sources if not source and s not in summaries
-    ]
+    missing = (
+        [source]
+        if (source and source in all_sources and source not in summaries)
+        else [s for s in all_sources if not source and s not in summaries]
+    )
     for src in missing:
         text = generate_summary(src, db_path=get_db_path(), use_llm=False)
-        with get_connection() as conn:
+        with get_connection(conn) if False else get_connection() as conn:
             upsert_summary(conn, src, text)
         summaries[src] = text
 
