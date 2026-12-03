@@ -107,14 +107,18 @@ def main() -> None:
     reset_db(db_path)
 
     scenario_dir = ROOT / "data" / "scenarios"
-    scenario_files = sorted(scenario_dir.glob("*.json"))
-    if not scenario_files:
+    input_files = sorted(scenario_dir.glob("*.json"))
+    real_clip_file = ROOT / "data" / "real_clip.json"
+    if real_clip_file.exists():
+        input_files.append(real_clip_file)
+
+    if not input_files:
         print(f"No scenario files found in {scenario_dir}")
         sys.exit(1)
 
-    for sf in scenario_files:
+    for sf in input_files:
         ingest_scenario(sf, db_path=db_path)
-        print(f"Ingested scenario: {sf.name}")
+        print(f"Ingested source file: {sf.name}")
 
     with get_connection(db_path) as conn:
         counts = get_db_counts(conn)

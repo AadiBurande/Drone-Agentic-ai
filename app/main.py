@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import json
 import os
+from pathlib import Path
 from typing import Any, Optional
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 
 from app.db import (
     get_connection,
@@ -23,9 +26,13 @@ from app.schemas import AlertActionRequest
 
 load_dotenv()
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+KEYFRAMES_DIR = ROOT_DIR / "data" / "keyframes"
+KEYFRAMES_DIR.mkdir(parents=True, exist_ok=True)
+
 app = FastAPI(
     title="Drone Security Analyst Agent",
-    version="0.2.0",
+    version="0.3.0",
     description="Structured drone security logs, coverage-aware entity memory, rules engine, and cited Q&A.",
 )
 
@@ -35,6 +42,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.mount("/keyframes", StaticFiles(directory=str(KEYFRAMES_DIR)), name="keyframes")
 
 
 @app.on_event("startup")
@@ -47,7 +56,7 @@ def root() -> dict[str, Any]:
     return {
         "service": "Drone Security Analyst Agent",
         "status": "running",
-        "endpoints": ["/health", "/frames", "/entities", "/alerts", "/docs"],
+        "endpoints": ["/health", "/frames", "/entities", "/alerts", "/stats", "/docs"],
     }
 
 
@@ -140,3 +149,15 @@ def act_on_alert(alert_id: str, body: AlertActionRequest) -> dict[str, Any]:
     if updated is None:
         raise HTTPException(status_code=404, detail=f"Alert '{alert_id}' not found")
     return {"alert": updated.model_dump(mode="json")}
+
+
+@app.get("/stats")
+def get_stats() -> dict[str, Any]:
+    with get_connection() as conn:
+        counts = get_db_counts(conn)
+    stats_file = ROOT_DIR / "data" / "real_clip_stats.json"
+    vlm_stats = json.loads(stats_file.read_text(encoding="utf-8")) if stats_file.exists() else None
+    return {
+        "db_counts": counts,
+        "vlm_pipeline": vlm_stats,
+    }

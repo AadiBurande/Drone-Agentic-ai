@@ -1,0 +1,1098 @@
+{
+  "source": "real_clip",
+  "telemetry_note": "Simulated patrol telemetry aligned to clip timeline",
+  "telemetry": [
+    {
+      "ts_utc": "2026-12-03T08:30:00Z",
+      "lat": 18.5204,
+      "lon": 73.8567,
+      "altitude_m": 18.0,
+      "battery_pct": 88.0,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:01Z",
+      "lat": 18.520402,
+      "lon": 73.856701,
+      "altitude_m": 18.08,
+      "battery_pct": 87.92,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:02Z",
+      "lat": 18.520404,
+      "lon": 73.856702,
+      "altitude_m": 18.16,
+      "battery_pct": 87.84,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:03Z",
+      "lat": 18.520406,
+      "lon": 73.856703,
+      "altitude_m": 18.24,
+      "battery_pct": 87.76,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:04Z",
+      "lat": 18.520408,
+      "lon": 73.856704,
+      "altitude_m": 18.31,
+      "battery_pct": 87.68,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:05Z",
+      "lat": 18.52041,
+      "lon": 73.856705,
+      "altitude_m": 18.37,
+      "battery_pct": 87.6,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:06Z",
+      "lat": 18.520412,
+      "lon": 73.856706,
+      "altitude_m": 18.42,
+      "battery_pct": 87.52,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:07Z",
+      "lat": 18.520414,
+      "lon": 73.856707,
+      "altitude_m": 18.46,
+      "battery_pct": 87.44,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:08Z",
+      "lat": 18.520416,
+      "lon": 73.856708,
+      "altitude_m": 18.49,
+      "battery_pct": 87.36,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:09Z",
+      "lat": 18.520418,
+      "lon": 73.856709,
+      "altitude_m": 18.5,
+      "battery_pct": 87.28,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:10Z",
+      "lat": 18.52042,
+      "lon": 73.85671,
+      "altitude_m": 18.5,
+      "battery_pct": 87.2,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:11Z",
+      "lat": 18.520422,
+      "lon": 73.856711,
+      "altitude_m": 18.48,
+      "battery_pct": 87.12,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:12Z",
+      "lat": 18.520424,
+      "lon": 73.856712,
+      "altitude_m": 18.45,
+      "battery_pct": 87.04,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:13Z",
+      "lat": 18.520426,
+      "lon": 73.856713,
+      "altitude_m": 18.41,
+      "battery_pct": 86.96,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:14Z",
+      "lat": 18.520428,
+      "lon": 73.856714,
+      "altitude_m": 18.36,
+      "battery_pct": 86.88,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:15Z",
+      "lat": 18.52043,
+      "lon": 73.856715,
+      "altitude_m": 18.3,
+      "battery_pct": 86.8,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:16Z",
+      "lat": 18.520432,
+      "lon": 73.856716,
+      "altitude_m": 18.23,
+      "battery_pct": 86.72,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:17Z",
+      "lat": 18.520434,
+      "lon": 73.856717,
+      "altitude_m": 18.15,
+      "battery_pct": 86.64,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:18Z",
+      "lat": 18.520436,
+      "lon": 73.856718,
+      "altitude_m": 18.07,
+      "battery_pct": 86.56,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:19Z",
+      "lat": 18.520438,
+      "lon": 73.856719,
+      "altitude_m": 17.99,
+      "battery_pct": 86.48,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:20Z",
+      "lat": 18.52044,
+      "lon": 73.85672,
+      "altitude_m": 17.9,
+      "battery_pct": 86.4,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:21Z",
+      "lat": 18.520442,
+      "lon": 73.856721,
+      "altitude_m": 17.82,
+      "battery_pct": 86.32,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:22Z",
+      "lat": 18.520644,
+      "lon": 73.856922,
+      "altitude_m": 17.75,
+      "battery_pct": 86.24,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:23Z",
+      "lat": 18.520646,
+      "lon": 73.856923,
+      "altitude_m": 17.68,
+      "battery_pct": 86.16,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:24Z",
+      "lat": 18.520648,
+      "lon": 73.856924,
+      "altitude_m": 17.62,
+      "battery_pct": 86.08,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:25Z",
+      "lat": 18.52065,
+      "lon": 73.856925,
+      "altitude_m": 17.57,
+      "battery_pct": 86.0,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:26Z",
+      "lat": 18.520652,
+      "lon": 73.856926,
+      "altitude_m": 17.54,
+      "battery_pct": 85.92,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:27Z",
+      "lat": 18.520654,
+      "lon": 73.856927,
+      "altitude_m": 17.51,
+      "battery_pct": 85.84,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:28Z",
+      "lat": 18.520656,
+      "lon": 73.856928,
+      "altitude_m": 17.5,
+      "battery_pct": 85.76,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:29Z",
+      "lat": 18.520658,
+      "lon": 73.856929,
+      "altitude_m": 17.5,
+      "battery_pct": 85.68,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:30Z",
+      "lat": 18.52066,
+      "lon": 73.85693,
+      "altitude_m": 17.52,
+      "battery_pct": 85.6,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:31Z",
+      "lat": 18.520662,
+      "lon": 73.856931,
+      "altitude_m": 17.55,
+      "battery_pct": 85.52,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:32Z",
+      "lat": 18.520664,
+      "lon": 73.856932,
+      "altitude_m": 17.59,
+      "battery_pct": 85.44,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:33Z",
+      "lat": 18.520666,
+      "lon": 73.856933,
+      "altitude_m": 17.65,
+      "battery_pct": 85.36,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:34Z",
+      "lat": 18.520668,
+      "lon": 73.856934,
+      "altitude_m": 17.71,
+      "battery_pct": 85.28,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:35Z",
+      "lat": 18.52067,
+      "lon": 73.856935,
+      "altitude_m": 17.78,
+      "battery_pct": 85.2,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:36Z",
+      "lat": 18.520672,
+      "lon": 73.856936,
+      "altitude_m": 17.86,
+      "battery_pct": 85.12,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:37Z",
+      "lat": 18.520674,
+      "lon": 73.856937,
+      "altitude_m": 17.94,
+      "battery_pct": 85.04,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:38Z",
+      "lat": 18.520676,
+      "lon": 73.856938,
+      "altitude_m": 18.03,
+      "battery_pct": 84.96,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:39Z",
+      "lat": 18.520678,
+      "lon": 73.856939,
+      "altitude_m": 18.11,
+      "battery_pct": 84.88,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:40Z",
+      "lat": 18.52068,
+      "lon": 73.85694,
+      "altitude_m": 18.19,
+      "battery_pct": 84.8,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:41Z",
+      "lat": 18.520682,
+      "lon": 73.856941,
+      "altitude_m": 18.26,
+      "battery_pct": 84.72,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:42Z",
+      "lat": 18.520684,
+      "lon": 73.856942,
+      "altitude_m": 18.33,
+      "battery_pct": 84.64,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:43Z",
+      "lat": 18.520686,
+      "lon": 73.856943,
+      "altitude_m": 18.39,
+      "battery_pct": 84.56,
+      "signal": 95.0,
+      "zone": "driveway",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:44Z",
+      "lat": 18.520888,
+      "lon": 73.857044,
+      "altitude_m": 18.43,
+      "battery_pct": 84.48,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:45Z",
+      "lat": 18.52089,
+      "lon": 73.857045,
+      "altitude_m": 18.47,
+      "battery_pct": 84.4,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:46Z",
+      "lat": 18.520892,
+      "lon": 73.857046,
+      "altitude_m": 18.49,
+      "battery_pct": 84.32,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:47Z",
+      "lat": 18.520894,
+      "lon": 73.857047,
+      "altitude_m": 18.5,
+      "battery_pct": 84.24,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:48Z",
+      "lat": 18.520896,
+      "lon": 73.857048,
+      "altitude_m": 18.49,
+      "battery_pct": 84.16,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:49Z",
+      "lat": 18.520898,
+      "lon": 73.857049,
+      "altitude_m": 18.48,
+      "battery_pct": 84.08,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:50Z",
+      "lat": 18.5209,
+      "lon": 73.85705,
+      "altitude_m": 18.44,
+      "battery_pct": 84.0,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:51Z",
+      "lat": 18.520902,
+      "lon": 73.857051,
+      "altitude_m": 18.4,
+      "battery_pct": 83.92,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:52Z",
+      "lat": 18.520904,
+      "lon": 73.857052,
+      "altitude_m": 18.34,
+      "battery_pct": 83.84,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:53Z",
+      "lat": 18.520906,
+      "lon": 73.857053,
+      "altitude_m": 18.28,
+      "battery_pct": 83.76,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:54Z",
+      "lat": 18.520908,
+      "lon": 73.857054,
+      "altitude_m": 18.21,
+      "battery_pct": 83.68,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:55Z",
+      "lat": 18.52091,
+      "lon": 73.857055,
+      "altitude_m": 18.13,
+      "battery_pct": 83.6,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:56Z",
+      "lat": 18.520912,
+      "lon": 73.857056,
+      "altitude_m": 18.05,
+      "battery_pct": 83.52,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:57Z",
+      "lat": 18.520914,
+      "lon": 73.857057,
+      "altitude_m": 17.96,
+      "battery_pct": 83.44,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:58Z",
+      "lat": 18.520916,
+      "lon": 73.857058,
+      "altitude_m": 17.88,
+      "battery_pct": 83.36,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:30:59Z",
+      "lat": 18.520918,
+      "lon": 73.857059,
+      "altitude_m": 17.8,
+      "battery_pct": 83.28,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:00Z",
+      "lat": 18.52092,
+      "lon": 73.85706,
+      "altitude_m": 17.73,
+      "battery_pct": 83.2,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:01Z",
+      "lat": 18.520922,
+      "lon": 73.857061,
+      "altitude_m": 17.66,
+      "battery_pct": 83.12,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:02Z",
+      "lat": 18.520924,
+      "lon": 73.857062,
+      "altitude_m": 17.61,
+      "battery_pct": 83.04,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:03Z",
+      "lat": 18.520926,
+      "lon": 73.857063,
+      "altitude_m": 17.56,
+      "battery_pct": 82.96,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:04Z",
+      "lat": 18.520928,
+      "lon": 73.857064,
+      "altitude_m": 17.53,
+      "battery_pct": 82.88,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:05Z",
+      "lat": 18.52093,
+      "lon": 73.857065,
+      "altitude_m": 17.51,
+      "battery_pct": 82.8,
+      "signal": 95.0,
+      "zone": "garage",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:06Z",
+      "lat": 18.520532,
+      "lon": 73.856766,
+      "altitude_m": 17.5,
+      "battery_pct": 82.72,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:07Z",
+      "lat": 18.520534,
+      "lon": 73.856767,
+      "altitude_m": 17.51,
+      "battery_pct": 82.64,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:08Z",
+      "lat": 18.520536,
+      "lon": 73.856768,
+      "altitude_m": 17.53,
+      "battery_pct": 82.56,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:09Z",
+      "lat": 18.520538,
+      "lon": 73.856769,
+      "altitude_m": 17.56,
+      "battery_pct": 82.48,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:10Z",
+      "lat": 18.52054,
+      "lon": 73.85677,
+      "altitude_m": 17.61,
+      "battery_pct": 82.4,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:11Z",
+      "lat": 18.520542,
+      "lon": 73.856771,
+      "altitude_m": 17.67,
+      "battery_pct": 82.32,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:12Z",
+      "lat": 18.520544,
+      "lon": 73.856772,
+      "altitude_m": 17.73,
+      "battery_pct": 82.24,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:13Z",
+      "lat": 18.520546,
+      "lon": 73.856773,
+      "altitude_m": 17.81,
+      "battery_pct": 82.16,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:14Z",
+      "lat": 18.520548,
+      "lon": 73.856774,
+      "altitude_m": 17.88,
+      "battery_pct": 82.08,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:15Z",
+      "lat": 18.52055,
+      "lon": 73.856775,
+      "altitude_m": 17.97,
+      "battery_pct": 82.0,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:16Z",
+      "lat": 18.520552,
+      "lon": 73.856776,
+      "altitude_m": 18.05,
+      "battery_pct": 81.92,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:17Z",
+      "lat": 18.520554,
+      "lon": 73.856777,
+      "altitude_m": 18.13,
+      "battery_pct": 81.84,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:18Z",
+      "lat": 18.520556,
+      "lon": 73.856778,
+      "altitude_m": 18.21,
+      "battery_pct": 81.76,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:19Z",
+      "lat": 18.520558,
+      "lon": 73.856779,
+      "altitude_m": 18.28,
+      "battery_pct": 81.68,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:20Z",
+      "lat": 18.52056,
+      "lon": 73.85678,
+      "altitude_m": 18.35,
+      "battery_pct": 81.6,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:21Z",
+      "lat": 18.520562,
+      "lon": 73.856781,
+      "altitude_m": 18.4,
+      "battery_pct": 81.52,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:22Z",
+      "lat": 18.520564,
+      "lon": 73.856782,
+      "altitude_m": 18.45,
+      "battery_pct": 81.44,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:23Z",
+      "lat": 18.520566,
+      "lon": 73.856783,
+      "altitude_m": 18.48,
+      "battery_pct": 81.36,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    },
+    {
+      "ts_utc": "2026-12-03T08:31:24Z",
+      "lat": 18.520568,
+      "lon": 73.856784,
+      "altitude_m": 18.5,
+      "battery_pct": 81.28,
+      "signal": 95.0,
+      "zone": "main_gate",
+      "is_simulated": true
+    }
+  ],
+  "frames": [
+    {
+      "frame_id": "rc_001",
+      "ts_utc": "2026-12-03T08:30:00Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial view shows a white car parked along the center lane of an empty parking lot surrounded by trees.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\":",
+      "image_path": "/keyframes/real_clip_001.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_002",
+      "ts_utc": "2026-12-03T08:30:10Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial view shows a white car parked near the entrance of a parking lot next to a road.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"act",
+      "image_path": "/keyframes/real_clip_002.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_003",
+      "ts_utc": "2026-12-03T08:30:15Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car parked on the side of a road surrounded by trees and pathways.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.",
+      "image_path": "/keyframes/real_clip_003.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_004",
+      "ts_utc": "2026-12-03T08:30:19Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car parked near an intersection surrounded by trees.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": null,       \"actio",
+      "image_path": "/keyframes/real_clip_004.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_005",
+      "ts_utc": "2026-12-03T08:30:22Z",
+      "zone": "driveway",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving along a paved road near a large tree.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"action\": ",
+      "image_path": "/keyframes/real_clip_005.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_006",
+      "ts_utc": "2026-12-03T08:30:26Z",
+      "zone": "driveway",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving along a paved road near trees and a pathway.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"ac",
+      "image_path": "/keyframes/real_clip_006.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_007",
+      "ts_utc": "2026-12-03T08:30:30Z",
+      "zone": "driveway",
+      "description": "[unparsed] {   \"description\": \"An aerial view showing two white cars driving along a paved road flanked by trees and structures.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,    ",
+      "image_path": "/keyframes/real_clip_007.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_008",
+      "ts_utc": "2026-12-03T08:30:34Z",
+      "zone": "driveway",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car driving down a narrow road flanked by trees and buildings.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,  ",
+      "image_path": "/keyframes/real_clip_008.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_009",
+      "ts_utc": "2026-12-03T08:30:36Z",
+      "zone": "driveway",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving down a paved road surrounded by trees and dry grassy terrain.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence",
+      "image_path": "/keyframes/real_clip_009.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_010",
+      "ts_utc": "2026-12-03T08:30:39Z",
+      "zone": "driveway",
+      "description": "[unparsed] {   \"description\": \"An aerial shot shows a white car parked on a road alongside a park area with trees and a pathway.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,    ",
+      "image_path": "/keyframes/real_clip_010.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_011",
+      "ts_utc": "2026-12-03T08:30:42Z",
+      "zone": "driveway",
+      "description": "An overhead drone view shows a park pathway, trees, and small ponds.",
+      "image_path": "/keyframes/real_clip_011.jpg",
+      "is_keyframe": true,
+      "unparsed": false,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_012",
+      "ts_utc": "2026-12-03T08:30:44Z",
+      "zone": "garage",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving along a paved road flanked by trees and ponds.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": null,       ",
+      "image_path": "/keyframes/real_clip_012.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_013",
+      "ts_utc": "2026-12-03T08:30:47Z",
+      "zone": "garage",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car traveling on a road near a T-intersection, surrounded by trees and water features.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"ma",
+      "image_path": "/keyframes/real_clip_013.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_014",
+      "ts_utc": "2026-12-03T08:30:50Z",
+      "zone": "garage",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car driving slowly at a T-junction surrounded by trees and dirt terrain.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidenc",
+      "image_path": "/keyframes/real_clip_014.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_015",
+      "ts_utc": "2026-12-03T08:30:55Z",
+      "zone": "garage",
+      "description": "[unparsed] {   \"description\": \"An overhead drone shot captures a white car driving along a winding asphalt road flanked by trees and grassy areas.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_con",
+      "image_path": "/keyframes/real_clip_015.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_016",
+      "ts_utc": "2026-12-03T08:31:00Z",
+      "zone": "garage",
+      "description": "An aerial drone view shows a white car traveling along a paved road flanked by trees and a water channel.",
+      "image_path": "/keyframes/real_clip_016.jpg",
+      "is_keyframe": true,
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "center",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "frame_id": "rc_017",
+      "ts_utc": "2026-12-03T08:31:03Z",
+      "zone": "garage",
+      "description": "[unparsed] {   \"description\": \"An aerial drone shot shows a white car traveling on a paved road flanked by trees and a water body.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,  ",
+      "image_path": "/keyframes/real_clip_017.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_018",
+      "ts_utc": "2026-12-03T08:31:06Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An overhead drone view shows a white car driving along a road flanked by trees and a water body.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,     ",
+      "image_path": "/keyframes/real_clip_018.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_019",
+      "ts_utc": "2026-12-03T08:31:09Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a road running alongside a canal, a small wooden bridge, trees, and two parked cars.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confi",
+      "image_path": "/keyframes/real_clip_019.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_020",
+      "ts_utc": "2026-12-03T08:31:11Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a road running alongside a body of water with trees, a small bridge, and two parked or driving cars.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,  ",
+      "image_path": "/keyframes/real_clip_020.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_021",
+      "ts_utc": "2026-12-03T08:31:13Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a road, a water body with a bridge, trees, and a parked car.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"acti",
+      "image_path": "/keyframes/real_clip_021.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_022",
+      "ts_utc": "2026-12-03T08:31:15Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view shows two vehicles on a paved road surrounded by trees and a waterway.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"ac",
+      "image_path": "/keyframes/real_clip_022.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    },
+    {
+      "frame_id": "rc_023",
+      "ts_utc": "2026-12-03T08:31:19Z",
+      "zone": "main_gate",
+      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car driving on a road near a canal and trees.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"action\": \"d",
+      "image_path": "/keyframes/real_clip_023.jpg",
+      "is_keyframe": true,
+      "unparsed": true,
+      "detections": []
+    }
+  ]
+}

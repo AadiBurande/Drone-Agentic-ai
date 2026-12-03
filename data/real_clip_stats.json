@@ -1,0 +1,21 @@
+{
+  "source": "real_clip",
+  "clip_filename": "raw_clip.mp4",
+  "model": "gemini-3.5-flash-lite",
+  "duration_s": 84,
+  "diff_threshold": 34.0,
+  "force_interval_s": 10,
+  "frames_sampled": 85,
+  "keyframes_selected": 23,
+  "frames_dropped_dedup": 62,
+  "frame_reduction_pct": 72.9,
+  "vlm_calls_live": 23,
+  "cache_hits": 21,
+  "unparsed_frames": 21,
+  "avg_latency_ms": 2555.11,
+  "total_latency_ms": 112425.03,
+  "prompt_tokens": 51084,
+  "output_tokens": 6286,
+  "total_tokens": 57370,
+  "telemetry_simulated": true
+}
