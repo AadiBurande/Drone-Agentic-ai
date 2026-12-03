@@ -1,0 +1,93 @@
+{
+    "source": "normal_day",
+    "telemetry": [
+        {
+            "ts_utc": "2026-12-03T04:30:00Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 15.0,
+            "battery_pct": 92.0,
+            "signal": 96.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T04:30:20Z",
+            "lat": 18.5204,
+            "lon": 73.8568,
+            "altitude_m": 15.0,
+            "battery_pct": 91.5,
+            "signal": 96.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T04:30:40Z",
+            "lat": 18.5206,
+            "lon": 73.8569,
+            "altitude_m": 15.5,
+            "battery_pct": 91.0,
+            "signal": 95.0,
+            "zone": "driveway"
+        },
+        {
+            "ts_utc": "2026-12-03T04:31:00Z",
+            "lat": 18.5208,
+            "lon": 73.8570,
+            "altitude_m": 14.5,
+            "battery_pct": 90.5,
+            "signal": 95.0,
+            "zone": "garage"
+        }
+    ],
+    "frames": [
+        {
+            "frame_id": "nd_001",
+            "ts_utc": "2026-12-03T04:30:00Z",
+            "description": "Frame 1: Main gate clear during morning patrol at 10:00.",
+            "detections": []
+        },
+        {
+            "frame_id": "nd_002",
+            "ts_utc": "2026-12-03T04:30:20Z",
+            "description": "Frame 2: Person in grey jacket walking past main gate.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "grey",
+                    "action": "walking",
+                    "position": "center",
+                    "confidence": 0.93
+                }
+            ]
+        },
+        {
+            "frame_id": "nd_003",
+            "ts_utc": "2026-12-03T04:30:40Z",
+            "description": "Frame 3: Person in grey jacket continuing along driveway.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "grey",
+                    "action": "walking",
+                    "position": "left",
+                    "confidence": 0.91
+                }
+            ]
+        },
+        {
+            "frame_id": "nd_004",
+            "ts_utc": "2026-12-03T04:31:00Z",
+            "description": "Frame 4: White Toyota Corolla parked at garage.",
+            "detections": [
+                {
+                    "type": "car",
+                    "colour": "white",
+                    "make": "Toyota Corolla",
+                    "make_conf": 0.92,
+                    "action": "parked",
+                    "position": "center",
+                    "confidence": 0.95
+                }
+            ]
+        }
+    ]
+}

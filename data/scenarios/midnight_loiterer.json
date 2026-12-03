@@ -1,0 +1,145 @@
+{
+    "source": "midnight_loiterer",
+    "telemetry": [
+        {
+            "ts_utc": "2026-12-03T18:29:00Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 14.0,
+            "battery_pct": 78.0,
+            "signal": 92.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T18:29:30Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 14.0,
+            "battery_pct": 77.5,
+            "signal": 92.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T18:30:00Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 14.0,
+            "battery_pct": 77.0,
+            "signal": 91.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T18:30:30Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 14.0,
+            "battery_pct": 76.5,
+            "signal": 91.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T18:31:00Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 14.0,
+            "battery_pct": 76.0,
+            "signal": 91.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T18:31:30Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 14.0,
+            "battery_pct": 75.5,
+            "signal": 90.0,
+            "zone": "main_gate"
+        }
+    ],
+    "frames": [
+        {
+            "frame_id": "ml_001",
+            "ts_utc": "2026-12-03T18:29:00Z",
+            "description": "Frame 1: Person in black hoodie standing near main gate at 23:59.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "black",
+                    "action": "standing",
+                    "position": "center",
+                    "confidence": 0.94
+                }
+            ]
+        },
+        {
+            "frame_id": "ml_002",
+            "ts_utc": "2026-12-03T18:29:30Z",
+            "description": "Frame 2: Person in black hoodie pacing outside main gate.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "black",
+                    "action": "pacing",
+                    "position": "left",
+                    "confidence": 0.92
+                }
+            ]
+        },
+        {
+            "frame_id": "ml_003",
+            "ts_utc": "2026-12-03T18:30:00Z",
+            "description": "Frame 3: Person in black hoodie inspecting lock at main gate at 00:00.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "black",
+                    "action": "standing",
+                    "position": "center",
+                    "confidence": 0.95
+                }
+            ]
+        },
+        {
+            "frame_id": "ml_004",
+            "ts_utc": "2026-12-03T18:30:30Z",
+            "description": "Frame 4: Person in black hoodie still lingering at main gate.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "black",
+                    "action": "standing",
+                    "position": "center",
+                    "confidence": 0.93
+                }
+            ]
+        },
+        {
+            "frame_id": "ml_005",
+            "ts_utc": "2026-12-03T18:31:00Z",
+            "description": "Frame 5: Person in black hoodie loitering at main gate at 00:01.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "black",
+                    "action": "loitering",
+                    "position": "center",
+                    "confidence": 0.95
+                }
+            ]
+        },
+        {
+            "frame_id": "ml_006",
+            "ts_utc": "2026-12-03T18:31:30Z",
+            "description": "Frame 6: Person in black hoodie stepping back from main gate.",
+            "detections": [
+                {
+                    "type": "person",
+                    "colour": "black",
+                    "action": "walking",
+                    "position": "right",
+                    "confidence": 0.90
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/clip_cache/*
+!data/clip_cache/.gitkeep
+*.mp4
+*.mov
+.pytest_cache/

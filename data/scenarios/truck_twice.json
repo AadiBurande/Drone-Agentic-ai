@@ -1,0 +1,152 @@
+{
+    "source": "truck_twice",
+    "telemetry": [
+        {
+            "ts_utc": "2026-12-03T06:20:00Z",
+            "lat": 18.5204,
+            "lon": 73.8567,
+            "altitude_m": 15.0,
+            "battery_pct": 85.0,
+            "signal": 94.0,
+            "zone": "main_gate"
+        },
+        {
+            "ts_utc": "2026-12-03T06:20:30Z",
+            "lat": 18.5208,
+            "lon": 73.8570,
+            "altitude_m": 15.0,
+            "battery_pct": 84.5,
+            "signal": 94.0,
+            "zone": "garage"
+        },
+        {
+            "ts_utc": "2026-12-03T06:21:00Z",
+            "lat": 18.5212,
+            "lon": 73.8573,
+            "altitude_m": 16.0,
+            "battery_pct": 84.0,
+            "signal": 93.0,
+            "zone": "backyard"
+        },
+        {
+            "ts_utc": "2026-12-03T06:21:30Z",
+            "lat": 18.5208,
+            "lon": 73.8570,
+            "altitude_m": 15.0,
+            "battery_pct": 83.5,
+            "signal": 94.0,
+            "zone": "garage"
+        },
+        {
+            "ts_utc": "2026-12-03T06:24:00Z",
+            "lat": 18.5208,
+            "lon": 73.8570,
+            "altitude_m": 15.0,
+            "battery_pct": 82.0,
+            "signal": 94.0,
+            "zone": "garage"
+        },
+        {
+            "ts_utc": "2026-12-03T06:25:00Z",
+            "lat": 18.5208,
+            "lon": 73.8570,
+            "altitude_m": 15.0,
+            "battery_pct": 81.5,
+            "signal": 94.0,
+            "zone": "garage"
+        },
+        {
+            "ts_utc": "2026-12-03T06:30:00Z",
+            "lat": 18.5208,
+            "lon": 73.8570,
+            "altitude_m": 15.0,
+            "battery_pct": 80.0,
+            "signal": 94.0,
+            "zone": "garage"
+        }
+    ],
+    "frames": [
+        {
+            "frame_id": "tt_001",
+            "ts_utc": "2026-12-03T06:20:00Z",
+            "description": "Frame 1: Blue Ford F150 truck arriving at main gate at 11:50.",
+            "detections": [
+                {
+                    "type": "truck",
+                    "colour": "blue",
+                    "make": "Ford F150",
+                    "make_conf": 0.91,
+                    "action": "driving",
+                    "position": "center",
+                    "confidence": 0.96
+                }
+            ]
+        },
+        {
+            "frame_id": "tt_002",
+            "ts_utc": "2026-12-03T06:20:30Z",
+            "description": "Frame 2: Blue Ford F150 truck parked at garage.",
+            "detections": [
+                {
+                    "type": "truck",
+                    "colour": "blue",
+                    "make": "Ford F150",
+                    "make_conf": 0.92,
+                    "action": "parked",
+                    "position": "center",
+                    "confidence": 0.96
+                }
+            ]
+        },
+        {
+            "frame_id": "tt_003",
+            "ts_utc": "2026-12-03T06:21:00Z",
+            "description": "Frame 3: Drone patrolling empty backyard.",
+            "detections": []
+        },
+        {
+            "frame_id": "tt_004",
+            "ts_utc": "2026-12-03T06:21:30Z",
+            "description": "Frame 4: Blue Ford F150 truck still parked at garage.",
+            "detections": [
+                {
+                    "type": "truck",
+                    "colour": "blue",
+                    "make": "Ford F150",
+                    "make_conf": 0.90,
+                    "action": "parked",
+                    "position": "center",
+                    "confidence": 0.95
+                }
+            ]
+        },
+        {
+            "frame_id": "tt_005",
+            "ts_utc": "2026-12-03T06:24:00Z",
+            "description": "Frame 5: Garage bay empty on first check.",
+            "detections": []
+        },
+        {
+            "frame_id": "tt_006",
+            "ts_utc": "2026-12-03T06:25:00Z",
+            "description": "Frame 6: Garage bay still empty on second check.",
+            "detections": []
+        },
+        {
+            "frame_id": "tt_007",
+            "ts_utc": "2026-12-03T06:30:00Z",
+            "description": "Blue Ford F150 spotted at garage, 12:00.",
+            "detections": [
+                {
+                    "type": "truck",
+                    "colour": "blue",
+                    "make": "Ford F150",
+                    "make_conf": 0.93,
+                    "action": "parked",
+                    "position": "center",
+                    "confidence": 0.97
+                }
+            ]
+        }
+    ]
+}
