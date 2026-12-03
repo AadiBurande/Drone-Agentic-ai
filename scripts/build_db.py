@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from app.agent import generate_summary, generate_triage
 from app.db import (
     get_connection,
     get_db_counts,
@@ -18,9 +20,12 @@ from app.db import (
     insert_alert,
     insert_frame,
     insert_telemetry,
+    list_alerts,
     parse_iso_utc,
     reset_db,
+    update_alert_recommendation,
     upsert_entity,
+    upsert_summary,
 )
 from app.memory import EntityMemory
 from app.rules import RuleEngine
@@ -50,7 +55,7 @@ def match_nearest_telemetry(
     return best, False, best_delta
 
 
-def ingest_scenario(path: Path, db_path: Optional[Path] = None) -> None:
+def ingest_scenario(path: Path, db_path: Optional[Path] = None) -> str:
     payload = json.loads(path.read_text(encoding="utf-8"))
     source = payload["source"]
 
@@ -100,9 +105,33 @@ def ingest_scenario(path: Path, db_path: Optional[Path] = None) -> None:
         for entity in memory.all_entities():
             upsert_entity(conn, entity)
 
+    return source
+
+
+def precompute_triage_and_summaries(db_path: Path, *, use_llm: bool = False) -> None:
+    with get_connection(db_path) as conn:
+        sources = get_db_counts(conn)["sources"]
+        alerts = list_alerts(conn)
+
+    # Precompute triage explanations for seeded alerts
+    for alert in alerts:
+        triage_text = generate_triage(alert, db_path=db_path, use_llm=use_llm)
+        with get_connection(db_path) as conn:
+            update_alert_recommendation(conn, alert.alert_id, triage_text)
+
+    # Precompute one-sentence summary per source
+    for src in sources:
+        summary_text = generate_summary(src, db_path=db_path, use_llm=use_llm)
+        with get_connection(db_path) as conn:
+            upsert_summary(conn, src, summary_text)
+
 
 def main() -> None:
     load_dotenv()
+    parser = argparse.ArgumentParser(description="Build seeded SQLite DB with memory, rules, triage, and summaries.")
+    parser.add_argument("--use-llm", action="store_true", help="Use Gemini to phrase precomputed triage/summaries")
+    args = parser.parse_args()
+
     db_path = get_db_path()
     reset_db(db_path)
 
@@ -119,6 +148,8 @@ def main() -> None:
     for sf in input_files:
         ingest_scenario(sf, db_path=db_path)
         print(f"Ingested source file: {sf.name}")
+
+    precompute_triage_and_summaries(db_path, use_llm=args.use_llm)
 
     with get_connection(db_path) as conn:
         counts = get_db_counts(conn)

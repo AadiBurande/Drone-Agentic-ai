@@ -41,7 +41,6 @@ def get_connection(db_path: Optional[str | Path] = None) -> sqlite3.Connection:
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
-    # Keep single-file rollback journal so data/seed.db commits cleanly to Git for Render.
     conn.execute("PRAGMA journal_mode = DELETE;")
     return conn
 
@@ -121,6 +120,12 @@ CREATE TABLE IF NOT EXISTS traces (
     tool_calls TEXT NOT NULL,
     output TEXT NOT NULL,
     latency_ms REAL NOT NULL DEFAULT 0.0
+);
+
+CREATE TABLE IF NOT EXISTS summaries (
+    source TEXT PRIMARY KEY,
+    summary TEXT NOT NULL,
+    updated_at TEXT NOT NULL
 );
 
 CREATE VIRTUAL TABLE IF NOT EXISTS frames_fts USING fts5(
@@ -288,6 +293,15 @@ def insert_alert(conn: sqlite3.Connection, alert: Alert) -> None:
     )
 
 
+def update_alert_recommendation(
+    conn: sqlite3.Connection, alert_id: str, recommendation: str
+) -> None:
+    conn.execute(
+        "UPDATE alerts SET recommendation = ? WHERE alert_id = ?",
+        (recommendation, alert_id),
+    )
+
+
 def insert_trace(conn: sqlite3.Connection, trace: Trace) -> int:
     cur = conn.execute(
         """
@@ -304,6 +318,82 @@ def insert_trace(conn: sqlite3.Connection, trace: Trace) -> int:
         ),
     )
     return int(cur.lastrowid)
+
+
+def list_traces(conn: sqlite3.Connection, *, limit: int = 50) -> list[Trace]:
+    rows = conn.execute(
+        "SELECT * FROM traces ORDER BY trace_id DESC LIMIT ?", (limit,)
+    ).fetchall()
+    result: list[Trace] = []
+    for r in rows:
+        try:
+            tools = json.loads(r["tool_calls"]) if r["tool_calls"] else []
+        except json.JSONDecodeError:
+            tools = []
+        result.append(
+            Trace(
+                trace_id=r["trace_id"],
+                ts=parse_iso_utc(r["ts"]),
+                node=r["node"],
+                input=r["input"],
+                tool_calls=tools,
+                output=r["output"],
+                latency_ms=float(r["latency_ms"]),
+            )
+        )
+    return result
+
+
+def upsert_summary(conn: sqlite3.Connection, source: str, summary: str) -> None:
+    conn.execute(
+        """
+        INSERT OR REPLACE INTO summaries (source, summary, updated_at)
+        VALUES (?, ?, ?)
+        """,
+        (source, summary, to_iso_utc(datetime.now(timezone.utc))),
+    )
+
+
+def get_summaries(
+    conn: sqlite3.Connection, *, source: Optional[str] = None
+) -> dict[str, str]:
+    if source:
+        rows = conn.execute(
+            "SELECT source, summary FROM summaries WHERE source = ?", (source,)
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            "SELECT source, summary FROM summaries ORDER BY source ASC"
+        ).fetchall()
+    return {r["source"]: r["summary"] for r in rows}
+
+
+def list_telemetry(
+    conn: sqlite3.Connection, *, source: Optional[str] = None
+) -> list[Telemetry]:
+    if source:
+        rows = conn.execute(
+            "SELECT * FROM telemetry WHERE source = ? ORDER BY ts_utc ASC", (source,)
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            "SELECT * FROM telemetry ORDER BY source ASC, ts_utc ASC"
+        ).fetchall()
+    return [
+        Telemetry(
+            telemetry_id=r["telemetry_id"],
+            source=r["source"],
+            ts_utc=parse_iso_utc(r["ts_utc"]),
+            lat=r["lat"],
+            lon=r["lon"],
+            altitude_m=r["altitude_m"],
+            battery_pct=r["battery_pct"],
+            signal=r["signal"],
+            zone=r["zone"],
+            is_simulated=bool(r["is_simulated"]),
+        )
+        for r in rows
+    ]
 
 
 def _build_fts_query(raw_query: str) -> str:
@@ -431,6 +521,7 @@ def get_db_counts(conn: sqlite3.Connection) -> dict[str, Any]:
     ]
     counts["sources"] = sources
     return counts
+
 
 def list_entities(conn: sqlite3.Connection, *, source: Optional[str] = None) -> list[Entity]:
     if source:
