@@ -858,101 +858,219 @@
       "frame_id": "rc_001",
       "ts_utc": "2026-12-03T08:30:00Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial view shows a white car parked along the center lane of an empty parking lot surrounded by trees.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\":",
+      "description": "An aerial view shows a white car parked along the center lane of an empty parking lot surrounded by trees.",
       "image_path": "/keyframes/real_clip_001.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "500, 530",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_002",
       "ts_utc": "2026-12-03T08:30:10Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial view shows a white car parked near the entrance of a parking lot next to a road.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"act",
+      "description": "An aerial view shows a white car parked near the entrance of a parking lot next to a road.",
       "image_path": "/keyframes/real_clip_002.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "503, 528",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_003",
       "ts_utc": "2026-12-03T08:30:15Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car parked on the side of a road surrounded by trees and pathways.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.",
+      "description": "An aerial drone view showing a white car parked on the side of a road surrounded by trees and pathways.",
       "image_path": "/keyframes/real_clip_003.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "535, 561, 566, 597",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_004",
       "ts_utc": "2026-12-03T08:30:19Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car parked near an intersection surrounded by trees.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": null,       \"actio",
+      "description": "An aerial drone view shows a white car parked near an intersection surrounded by trees.",
       "image_path": "/keyframes/real_clip_004.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "572, 535, 568, 606",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_005",
       "ts_utc": "2026-12-03T08:30:22Z",
       "zone": "driveway",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving along a paved road near a large tree.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"action\": ",
+      "description": "An aerial drone view shows a white car driving along a paved road near a large tree.",
       "image_path": "/keyframes/real_clip_005.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "568, 500",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_006",
       "ts_utc": "2026-12-03T08:30:26Z",
       "zone": "driveway",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving along a paved road near trees and a pathway.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"ac",
+      "description": "An aerial drone view shows a white car driving along a paved road near trees and a pathway.",
       "image_path": "/keyframes/real_clip_006.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "430, 518, 555, 570",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_007",
       "ts_utc": "2026-12-03T08:30:30Z",
       "zone": "driveway",
-      "description": "[unparsed] {   \"description\": \"An aerial view showing two white cars driving along a paved road flanked by trees and structures.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,    ",
+      "description": "An aerial view showing two white cars driving along a paved road flanked by trees and structures.",
       "image_path": "/keyframes/real_clip_007.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "478, 494, 541, 529",
+          "confidence": 0.95
+        },
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "0, 500, 84, 532",
+          "confidence": 0.9
+        }
+      ]
     },
     {
       "frame_id": "rc_008",
       "ts_utc": "2026-12-03T08:30:34Z",
       "zone": "driveway",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car driving down a narrow road flanked by trees and buildings.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,  ",
+      "description": "An aerial drone view showing a white car driving down a narrow road flanked by trees and buildings.",
       "image_path": "/keyframes/real_clip_008.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "465, 500",
+          "confidence": 0.99
+        },
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "955, 533",
+          "confidence": 0.9
+        }
+      ]
     },
     {
       "frame_id": "rc_009",
       "ts_utc": "2026-12-03T08:30:36Z",
       "zone": "driveway",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving down a paved road surrounded by trees and dry grassy terrain.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence",
+      "description": "An aerial drone view shows a white car driving down a paved road surrounded by trees and dry grassy terrain.",
       "image_path": "/keyframes/real_clip_009.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "418, 493, 548, 531",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_010",
       "ts_utc": "2026-12-03T08:30:39Z",
       "zone": "driveway",
-      "description": "[unparsed] {   \"description\": \"An aerial shot shows a white car parked on a road alongside a park area with trees and a pathway.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,    ",
+      "description": "An aerial shot shows a white car parked on a road alongside a park area with trees and a pathway.",
       "image_path": "/keyframes/real_clip_010.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "496, 489",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_011",
@@ -968,41 +1086,81 @@
       "frame_id": "rc_012",
       "ts_utc": "2026-12-03T08:30:44Z",
       "zone": "garage",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car driving along a paved road flanked by trees and ponds.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": null,       ",
+      "description": "An aerial drone view shows a white car driving along a paved road flanked by trees and ponds.",
       "image_path": "/keyframes/real_clip_012.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "center",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_013",
       "ts_utc": "2026-12-03T08:30:47Z",
       "zone": "garage",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows a white car traveling on a road near a T-intersection, surrounded by trees and water features.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"ma",
+      "description": "An aerial drone view shows a white car traveling on a road near a T-intersection, surrounded by trees and water features.",
       "image_path": "/keyframes/real_clip_013.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "521, 489",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_014",
       "ts_utc": "2026-12-03T08:30:50Z",
       "zone": "garage",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car driving slowly at a T-junction surrounded by trees and dirt terrain.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidenc",
+      "description": "An aerial drone view showing a white car driving slowly at a T-junction surrounded by trees and dirt terrain.",
       "image_path": "/keyframes/real_clip_014.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "528, 501",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_015",
       "ts_utc": "2026-12-03T08:30:55Z",
       "zone": "garage",
-      "description": "[unparsed] {   \"description\": \"An overhead drone shot captures a white car driving along a winding asphalt road flanked by trees and grassy areas.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_con",
+      "description": "An overhead drone shot captures a white car driving along a winding asphalt road flanked by trees and grassy areas.",
       "image_path": "/keyframes/real_clip_015.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "463, 542, 548, 598",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_016",
@@ -1028,71 +1186,177 @@
       "frame_id": "rc_017",
       "ts_utc": "2026-12-03T08:31:03Z",
       "zone": "garage",
-      "description": "[unparsed] {   \"description\": \"An aerial drone shot shows a white car traveling on a paved road flanked by trees and a water body.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,  ",
+      "description": "An aerial drone shot shows a white car traveling on a paved road flanked by trees and a water body.",
       "image_path": "/keyframes/real_clip_017.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "425, 570, 515, 625",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_018",
       "ts_utc": "2026-12-03T08:31:06Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An overhead drone view shows a white car driving along a road flanked by trees and a water body.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,     ",
+      "description": "An overhead drone view shows a white car driving along a road flanked by trees and a water body.",
       "image_path": "/keyframes/real_clip_018.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "422, 558, 508, 613",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_019",
       "ts_utc": "2026-12-03T08:31:09Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a road running alongside a canal, a small wooden bridge, trees, and two parked cars.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confi",
+      "description": "An aerial drone view showing a road running alongside a canal, a small wooden bridge, trees, and two parked cars.",
       "image_path": "/keyframes/real_clip_019.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "268, 943, 354, 999",
+          "confidence": 0.95
+        },
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "425, 556, 499, 608",
+          "confidence": 0.92
+        }
+      ]
     },
     {
       "frame_id": "rc_020",
       "ts_utc": "2026-12-03T08:31:11Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a road running alongside a body of water with trees, a small bridge, and two parked or driving cars.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,  ",
+      "description": "An aerial drone view showing a road running alongside a body of water with trees, a small bridge, and two parked or driving cars.",
       "image_path": "/keyframes/real_clip_020.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "432, 556",
+          "confidence": 0.95
+        },
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "435, 843",
+          "confidence": 0.9
+        }
+      ]
     },
     {
       "frame_id": "rc_021",
       "ts_utc": "2026-12-03T08:31:13Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a road, a water body with a bridge, trees, and a parked car.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"acti",
+      "description": "An aerial drone view showing a road, a water body with a bridge, trees, and a parked car.",
       "image_path": "/keyframes/real_clip_021.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "699, 695",
+          "confidence": 0.95
+        }
+      ]
     },
     {
       "frame_id": "rc_022",
       "ts_utc": "2026-12-03T08:31:15Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view shows two vehicles on a paved road surrounded by trees and a waterway.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"ac",
+      "description": "An aerial drone view shows two vehicles on a paved road surrounded by trees and a waterway.",
       "image_path": "/keyframes/real_clip_022.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "467, 548, 513, 606",
+          "confidence": 0.95
+        },
+        {
+          "type": "pickup truck",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "723, 514, 847, 584",
+          "confidence": 0.9
+        }
+      ]
     },
     {
       "frame_id": "rc_023",
       "ts_utc": "2026-12-03T08:31:19Z",
       "zone": "main_gate",
-      "description": "[unparsed] {   \"description\": \"An aerial drone view showing a white car driving on a road near a canal and trees.\",   \"objects\": [     {       \"type\": \"car\",       \"colour\": \"white\",       \"make\": null,       \"make_confidence\": 0.0,       \"action\": \"d",
+      "description": "An aerial drone view showing a white car driving on a road near a canal and trees.",
       "image_path": "/keyframes/real_clip_023.jpg",
       "is_keyframe": true,
-      "unparsed": true,
-      "detections": []
+      "unparsed": false,
+      "detections": [
+        {
+          "type": "car",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "driving",
+          "position": "471, 549, 510, 602",
+          "confidence": 0.95
+        },
+        {
+          "type": "vehicle",
+          "colour": "white",
+          "make": null,
+          "make_conf": 0.0,
+          "action": "parked",
+          "position": "503, 699, 604, 738",
+          "confidence": 0.85
+        }
+      ]
     }
   ]
 }

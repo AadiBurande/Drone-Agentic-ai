@@ -56,6 +56,22 @@ class VLMObject(BaseModel):
     position: Optional[str] = None
     confidence: float = Field(default=0.0, ge=0.0, le=1.0)
 
+    @field_validator("position", mode="before")
+    @classmethod
+    def coerce_position(cls, v: Any) -> Optional[str]:
+        if v is None:
+            return None
+        if isinstance(v, list):
+            return ", ".join(str(x) for x in v)
+        return str(v)
+
+    @field_validator("make_confidence", "confidence", mode="before")
+    @classmethod
+    def coerce_confidence(cls, v: Any) -> float:
+        if v is None:
+            return 0.0
+        return float(v)
+
 
 class VLMFrameOutput(BaseModel):
     """Strict JSON contract expected from the Vision-Language Model."""
