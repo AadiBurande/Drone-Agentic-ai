@@ -1,0 +1,263 @@
+{
+  "generated_utc": "2026-12-03T22:05:25Z",
+  "rules": {
+    "note": "Rule results on labelled scripted scenarios verify correctness against the specification, not real-world field accuracy.",
+    "scenarios_tested": 6,
+    "negative_scenarios_passed": "2/2",
+    "tp": 9,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "cases": [
+      {
+        "scenario": "normal_day",
+        "type": "negative",
+        "expected_rules": [],
+        "actual_rules": [],
+        "total_alerts": 0,
+        "pass": true
+      },
+      {
+        "scenario": "midnight_loiterer",
+        "type": "positive",
+        "expected_rules": [
+          "after_hours_person",
+          "loitering"
+        ],
+        "actual_rules": [
+          "after_hours_person",
+          "loitering"
+        ],
+        "total_alerts": 2,
+        "pass": true
+      },
+      {
+        "scenario": "truck_twice",
+        "type": "positive",
+        "expected_rules": [
+          "repeated_entry",
+          "unknown_vehicle"
+        ],
+        "actual_rules": [
+          "repeated_entry",
+          "unknown_vehicle"
+        ],
+        "total_alerts": 3,
+        "pass": true
+      },
+      {
+        "scenario": "synthetic_safety_faults",
+        "type": "positive",
+        "expected_rules": [
+          "altitude_breach",
+          "gps_jump",
+          "low_battery",
+          "signal_loss"
+        ],
+        "actual_rules": [
+          "altitude_breach",
+          "gps_jump",
+          "low_battery",
+          "signal_loss"
+        ],
+        "pass": true
+      },
+      {
+        "scenario": "synthetic_restricted_zone",
+        "type": "positive",
+        "expected_rules": [
+          "restricted_zone"
+        ],
+        "actual_rules": [
+          "restricted_zone"
+        ],
+        "pass": true
+      },
+      {
+        "scenario": "synthetic_negative_clean_patrol",
+        "type": "negative",
+        "expected_rules": [],
+        "actual_rules": [],
+        "pass": true
+      }
+    ]
+  },
+  "coverage_memory_ab": {
+    "scenario": "truck_twice",
+    "true_visits": 2,
+    "coverage_aware_visits": 2,
+    "naive_baseline_visits": 3,
+    "naive_false_visit_error": 1
+  },
+  "vlm": {
+    "status": "pending_review",
+    "total_in_template": 20,
+    "reviewed_count": 0,
+    "message": "Open vlm_ground_truth.json, verify thumbnails, set 'reviewed': true on ~20 frames, and re-run evaluate.py."
+  },
+  "qa": {
+    "mode": "live_llm",
+    "questions_total": 10,
+    "overall_accuracy": 1.0,
+    "positive_passed": "7/7",
+    "negative_rejection": "3/3",
+    "citation_accuracy": 1.0,
+    "fallback_used_count": 0,
+    "avg_latency_ms": 2030.01,
+    "details": [
+      {
+        "id": "Q1",
+        "type": "positive",
+        "question": "Show all truck events",
+        "source": "all",
+        "passed": true,
+        "cited_frames": [
+          "tt_001",
+          "tt_002",
+          "tt_004",
+          "tt_007"
+        ],
+        "used_fallback": false,
+        "latency_ms": 4283.22,
+        "answer_preview": "A blue Ford F150 truck arrived at the main gate at 11:50 IST [tt_001] and was subsequently parked at the garage at 11:50 IST [tt_002] and 11:51 IST [tt_004]. It"
+      },
+      {
+        "id": "Q2",
+        "type": "positive",
+        "question": "How many times did the blue truck enter?",
+        "source": "truck_twice",
+        "passed": true,
+        "cited_frames": [
+          "tt_001",
+          "tt_007"
+        ],
+        "used_fallback": false,
+        "latency_ms": 2932.66,
+        "answer_preview": "The blue Ford F150 truck entered 2 times [entity_history]. It first arrived at the main gate at 11:50 IST [tt_001] and was subsequently seen parked at the garag"
+      },
+      {
+        "id": "Q3",
+        "type": "positive",
+        "question": "Any loitering alerts at midnight?",
+        "source": "midnight_loiterer",
+        "passed": true,
+        "cited_frames": [
+          "ml_001",
+          "ml_005"
+        ],
+        "used_fallback": false,
+        "latency_ms": 1522.72,
+        "answer_preview": "Yes, a critical loitering alert was triggered at the main gate at 00:01 [ml_005]. An after-hours person alert was also recorded at 23:59 [ml_001], noting an ind"
+      },
+      {
+        "id": "Q4",
+        "type": "positive",
+        "question": "What was spotted at the garage at 12:00?",
+        "source": "truck_twice",
+        "passed": true,
+        "cited_frames": [
+          "tt_007"
+        ],
+        "used_fallback": false,
+        "latency_ms": 1072.05,
+        "answer_preview": "At 12:00 IST, a blue Ford F150 truck was spotted parked at the garage [tt_007]."
+      },
+      {
+        "id": "Q5",
+        "type": "positive",
+        "question": "What objects were in the video?",
+        "source": "normal_day",
+        "passed": true,
+        "cited_frames": [
+          "nd_002",
+          "nd_003",
+          "nd_004"
+        ],
+        "used_fallback": false,
+        "latency_ms": 7789.46,
+        "answer_preview": "The video captured a grey person located in the driveway and main gate areas [nd_002, nd_003] and a white Toyota Corolla car in the garage [nd_004]."
+      },
+      {
+        "id": "Q6",
+        "type": "positive",
+        "question": "Was a white car detected?",
+        "source": "normal_day",
+        "passed": true,
+        "cited_frames": [
+          "nd_004"
+        ],
+        "used_fallback": false,
+        "latency_ms": 1223.33,
+        "answer_preview": "Yes, a white Toyota Corolla was detected parked at the garage at 10:01 IST [nd_004]."
+      },
+      {
+        "id": "Q7",
+        "type": "positive",
+        "question": "What happened at main gate after hours?",
+        "source": "midnight_loiterer",
+        "passed": true,
+        "cited_frames": [
+          "ml_001",
+          "ml_002",
+          "ml_003",
+          "ml_004",
+          "ml_005",
+          "ml_006"
+        ],
+        "used_fallback": false,
+        "latency_ms": 1465.5,
+        "answer_preview": "At 23:59 IST, a person in a black hoodie was seen standing and pacing near the main gate [ml_001, ml_002]. At 00:00 IST, the individual inspected the lock and c"
+      },
+      {
+        "id": "Q8",
+        "type": "negative",
+        "question": "Was there a red bicycle in the video?",
+        "source": "all",
+        "passed": true,
+        "cited_frames": [],
+        "used_fallback": false,
+        "latency_ms": 4.46,
+        "answer_preview": "Not found in the log."
+      },
+      {
+        "id": "Q9",
+        "type": "negative",
+        "question": "Show all yellow school bus events",
+        "source": "all",
+        "passed": true,
+        "cited_frames": [],
+        "used_fallback": false,
+        "latency_ms": 3.72,
+        "answer_preview": "Not found in the log."
+      },
+      {
+        "id": "Q10",
+        "type": "negative",
+        "question": "Was a dog spotted in the backyard?",
+        "source": "all",
+        "passed": true,
+        "cited_frames": [],
+        "used_fallback": false,
+        "latency_ms": 2.98,
+        "answer_preview": "Not found in the log."
+      }
+    ]
+  },
+  "cost": {
+    "status": "measured",
+    "clip_filename": "raw_clip.mp4",
+    "model": "gemini-3.5-flash-lite",
+    "duration_s": 84,
+    "frames_sampled_1fps": 85,
+    "keyframes_selected": 23,
+    "frames_dropped_dedup": 62,
+    "frame_reduction_pct": 72.9,
+    "vlm_calls_live": 23,
+    "cache_hits": 21,
+    "unparsed_frames": 21,
+    "avg_latency_ms": 2555.11,
+    "total_tokens": 57370
+  }
+}
