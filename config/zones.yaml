@@ -1,0 +1,25 @@
+zones:
+  main_gate:
+    restricted: false
+    description: Primary property entrance
+    coords: [18.5204, 73.8567]
+  driveway:
+    restricted: false
+    description: Access road from gate to garage
+    coords: [18.5206, 73.8569]
+  garage:
+    restricted: false
+    description: Vehicle parking bay
+    coords: [18.5208, 73.8570]
+  backyard:
+    restricted: false
+    description: Rear lawn and perimeter fence
+    coords: [18.5212, 73.8573]
+  server_shed:
+    restricted: true
+    description: Restricted equipment enclosure
+    coords: [18.5210, 73.8575]
+  rooftop_vault:
+    restricted: true
+    description: Restricted rooftop access zone
+    coords: [18.5209, 73.8571]

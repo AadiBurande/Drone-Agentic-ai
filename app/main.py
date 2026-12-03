@@ -7,13 +7,25 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.db import get_connection, get_db_counts, get_db_path, init_db, query_frames
+from app.db import (
+    get_connection,
+    get_db_counts,
+    get_db_path,
+    get_entity,
+    get_frames_for_entity,
+    init_db,
+    list_alerts,
+    list_entities,
+    query_frames,
+    update_alert_status,
+)
+from app.schemas import AlertActionRequest
 
 load_dotenv()
 
 app = FastAPI(
     title="Drone Security Analyst Agent",
-    version="0.1.0",
+    version="0.2.0",
     description="Structured drone security logs, coverage-aware entity memory, rules engine, and cited Q&A.",
 )
 
@@ -35,7 +47,7 @@ def root() -> dict[str, Any]:
     return {
         "service": "Drone Security Analyst Agent",
         "status": "running",
-        "endpoints": ["/health", "/frames", "/docs"],
+        "endpoints": ["/health", "/frames", "/entities", "/alerts", "/docs"],
     }
 
 
@@ -80,3 +92,51 @@ def list_frames(
         "count": len(frames),
         "frames": [f.model_dump(mode="json") for f in frames],
     }
+
+
+@app.get("/entities")
+def get_entities(source: Optional[str] = Query(default=None)) -> dict[str, Any]:
+    with get_connection() as conn:
+        entities = list_entities(conn, source=source)
+    return {
+        "count": len(entities),
+        "entities": [e.model_dump(mode="json") for e in entities],
+    }
+
+
+@app.get("/entities/{entity_id}")
+def get_entity_detail(entity_id: str) -> dict[str, Any]:
+    with get_connection() as conn:
+        entity = get_entity(conn, entity_id)
+        if entity is None:
+            raise HTTPException(status_code=404, detail=f"Entity '{entity_id}' not found")
+        frames = get_frames_for_entity(conn, entity_id)
+        alerts = list_alerts(conn, entity_id=entity_id)
+    return {
+        "entity": entity.model_dump(mode="json"),
+        "frames": [f.model_dump(mode="json") for f in frames],
+        "alerts": [a.model_dump(mode="json") for a in alerts],
+    }
+
+
+@app.get("/alerts")
+def get_alerts(
+    source: Optional[str] = Query(default=None),
+    status: Optional[str] = Query(default=None),
+    severity: Optional[str] = Query(default=None),
+) -> dict[str, Any]:
+    with get_connection() as conn:
+        alerts = list_alerts(conn, source=source, status=status, severity=severity)
+    return {
+        "count": len(alerts),
+        "alerts": [a.model_dump(mode="json") for a in alerts],
+    }
+
+
+@app.post("/alerts/{alert_id}/action")
+def act_on_alert(alert_id: str, body: AlertActionRequest) -> dict[str, Any]:
+    with get_connection() as conn:
+        updated = update_alert_status(conn, alert_id, body.status)
+    if updated is None:
+        raise HTTPException(status_code=404, detail=f"Alert '{alert_id}' not found")
+    return {"alert": updated.model_dump(mode="json")}

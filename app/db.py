@@ -431,3 +431,130 @@ def get_db_counts(conn: sqlite3.Connection) -> dict[str, Any]:
     ]
     counts["sources"] = sources
     return counts
+
+def list_entities(conn: sqlite3.Connection, *, source: Optional[str] = None) -> list[Entity]:
+    if source:
+        rows = conn.execute(
+            "SELECT * FROM entities WHERE source = ? ORDER BY first_seen ASC", (source,)
+        ).fetchall()
+    else:
+        rows = conn.execute("SELECT * FROM entities ORDER BY first_seen ASC").fetchall()
+    return [
+        Entity(
+            entity_id=r["entity_id"],
+            source=r["source"],
+            type=r["type"],
+            colour=r["colour"],
+            label=r["label"],
+            first_seen=parse_iso_utc(r["first_seen"]),
+            last_seen=parse_iso_utc(r["last_seen"]),
+            last_zone=r["last_zone"],
+            visit_count=r["visit_count"],
+            dwell_s=r["dwell_s"],
+        )
+        for r in rows
+    ]
+
+
+def get_entity(conn: sqlite3.Connection, entity_id: str) -> Optional[Entity]:
+    r = conn.execute("SELECT * FROM entities WHERE entity_id = ?", (entity_id,)).fetchone()
+    if not r:
+        return None
+    return Entity(
+        entity_id=r["entity_id"],
+        source=r["source"],
+        type=r["type"],
+        colour=r["colour"],
+        label=r["label"],
+        first_seen=parse_iso_utc(r["first_seen"]),
+        last_seen=parse_iso_utc(r["last_seen"]),
+        last_zone=r["last_zone"],
+        visit_count=r["visit_count"],
+        dwell_s=r["dwell_s"],
+    )
+
+
+def list_alerts(
+    conn: sqlite3.Connection,
+    *,
+    source: Optional[str] = None,
+    status: Optional[str] = None,
+    severity: Optional[str] = None,
+    entity_id: Optional[str] = None,
+) -> list[Alert]:
+    sql = ["SELECT * FROM alerts"]
+    where: list[str] = []
+    params: list[Any] = []
+    if source:
+        where.append("source = ?")
+        params.append(source)
+    if status:
+        where.append("LOWER(status) = LOWER(?)")
+        params.append(status)
+    if severity:
+        where.append("LOWER(severity) = LOWER(?)")
+        params.append(severity)
+    if entity_id:
+        where.append("entity_id = ?")
+        params.append(entity_id)
+    if where:
+        sql.append("WHERE " + " AND ".join(where))
+    sql.append("ORDER BY ts_utc ASC, alert_id ASC")
+
+    rows = conn.execute(" ".join(sql), params).fetchall()
+    return [
+        Alert(
+            alert_id=r["alert_id"],
+            source=r["source"],
+            rule=r["rule"],
+            severity=Severity(r["severity"]),
+            entity_id=r["entity_id"],
+            frame_id=r["frame_id"],
+            zone=r["zone"],
+            ts_utc=parse_iso_utc(r["ts_utc"]),
+            message=r["message"],
+            recommendation=r["recommendation"],
+            status=AlertStatus(r["status"]),
+        )
+        for r in rows
+    ]
+
+
+def update_alert_status(conn: sqlite3.Connection, alert_id: str, status: AlertStatus) -> Optional[Alert]:
+    cur = conn.execute(
+        "UPDATE alerts SET status = ? WHERE alert_id = ?",
+        (status.value, alert_id),
+    )
+    if cur.rowcount == 0:
+        return None
+    r = conn.execute("SELECT * FROM alerts WHERE alert_id = ?", (alert_id,)).fetchone()
+    return Alert(
+        alert_id=r["alert_id"],
+        source=r["source"],
+        rule=r["rule"],
+        severity=Severity(r["severity"]),
+        entity_id=r["entity_id"],
+        frame_id=r["frame_id"],
+        zone=r["zone"],
+        ts_utc=parse_iso_utc(r["ts_utc"]),
+        message=r["message"],
+        recommendation=r["recommendation"],
+        status=AlertStatus(r["status"]),
+    )
+
+
+def get_frames_for_entity(conn: sqlite3.Connection, entity_id: str) -> list[Frame]:
+    rows = conn.execute(
+        """
+        SELECT DISTINCT f.frame_id FROM frames f
+        JOIN detections d ON d.frame_id = f.frame_id
+        WHERE d.entity_id = ?
+        ORDER BY f.ts_utc ASC
+        """,
+        (entity_id,),
+    ).fetchall()
+    if not rows:
+        return []
+    frame_ids = {r["frame_id"] for r in rows}
+    all_frames = query_frames(conn, limit=1000)
+    return [f for f in all_frames if f.frame_id in frame_ids]

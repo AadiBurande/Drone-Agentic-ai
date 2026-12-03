@@ -11,7 +11,19 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from app.db import get_connection, get_db_counts, get_db_path, insert_frame, insert_telemetry, parse_iso_utc, reset_db
+from app.db import (
+    get_connection,
+    get_db_counts,
+    get_db_path,
+    insert_alert,
+    insert_frame,
+    insert_telemetry,
+    parse_iso_utc,
+    reset_db,
+    upsert_entity,
+)
+from app.memory import EntityMemory
+from app.rules import RuleEngine
 from app.schemas import Detection, Frame, Telemetry
 
 MAX_TELEMETRY_GAP_S = 2.0
@@ -19,10 +31,10 @@ MAX_TELEMETRY_GAP_S = 2.0
 
 def match_nearest_telemetry(
     frame_ts: str, telemetry_rows: list[Telemetry]
-) -> tuple[Optional[Telemetry], bool]:
-    """Return nearest telemetry within 2s; otherwise (None, True) for telemetry_stale."""
+) -> tuple[Optional[Telemetry], bool, Optional[float]]:
+    """Return (nearest_telemetry_within_2s, is_stale, nearest_gap_seconds)."""
     if not telemetry_rows:
-        return None, True
+        return None, True, None
 
     target = parse_iso_utc(frame_ts)
     best: Optional[Telemetry] = None
@@ -34,24 +46,31 @@ def match_nearest_telemetry(
             best = sample
 
     if best is None or best_delta > MAX_TELEMETRY_GAP_S:
-        return None, True
-    return best, False
+        return None, True, best_delta
+    return best, False, best_delta
 
 
-def ingest_scenario(path: Path) -> None:
+def ingest_scenario(path: Path, db_path: Optional[Path] = None) -> None:
     payload = json.loads(path.read_text(encoding="utf-8"))
     source = payload["source"]
 
-    telemetry_models = [
-        Telemetry(source=source, **row) for row in payload.get("telemetry", [])
-    ]
+    telemetry_models = sorted(
+        [Telemetry(source=source, **row) for row in payload.get("telemetry", [])],
+        key=lambda t: t.ts_utc,
+    )
 
-    with get_connection() as conn:
+    memory = EntityMemory(source=source)
+    engine = RuleEngine()
+
+    with get_connection(db_path) as conn:
         for t in telemetry_models:
             insert_telemetry(conn, t)
+            for alert in engine.evaluate_telemetry(t):
+                insert_alert(conn, alert)
 
-        for raw_frame in payload.get("frames", []):
-            matched_tel, is_stale = match_nearest_telemetry(raw_frame["ts_utc"], telemetry_models)
+        raw_frames = sorted(payload.get("frames", []), key=lambda f: parse_iso_utc(f["ts_utc"]))
+        for raw_frame in raw_frames:
+            matched_tel, is_stale, gap_s = match_nearest_telemetry(raw_frame["ts_utc"], telemetry_models)
             zone = raw_frame.get("zone") or (matched_tel.zone if matched_tel else "unknown")
 
             detections = [
@@ -70,7 +89,16 @@ def ingest_scenario(path: Path) -> None:
                 unparsed=raw_frame.get("unparsed", False),
                 detections=detections,
             )
+
+            seen_states = memory.process_frame(frame)
             insert_frame(conn, frame)
+
+            alerts = engine.evaluate_frame(frame, seen_states, telemetry_gap_s=gap_s)
+            for alert in alerts:
+                insert_alert(conn, alert)
+
+        for entity in memory.all_entities():
+            upsert_entity(conn, entity)
 
 
 def main() -> None:
@@ -85,7 +113,7 @@ def main() -> None:
         sys.exit(1)
 
     for sf in scenario_files:
-        ingest_scenario(sf)
+        ingest_scenario(sf, db_path=db_path)
         print(f"Ingested scenario: {sf.name}")
 
     with get_connection(db_path) as conn:

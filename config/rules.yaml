@@ -1,0 +1,66 @@
+timezone: Asia/Kolkata
+dedup_cooldown_s: 600
+departure_missed_looks: 2
+make_confidence_threshold: 0.8
+
+vehicle_types:
+  - car
+  - truck
+  - van
+  - suv
+  - motorcycle
+  - bus
+  - pickup
+
+allow_list:
+  - type: car
+    colour: white
+    make: Toyota Corolla
+
+rules:
+  after_hours_person:
+    enabled: true
+    night_start: "22:00"
+    night_end: "06:00"
+    severity: high
+
+  loitering:
+    enabled: true
+    min_dwell_s: 120
+    day_severity: medium
+    night_severity: critical
+
+  restricted_zone:
+    enabled: true
+    severity: high
+
+  repeated_entry:
+    enabled: true
+    min_visits: 2
+    severity: low
+
+  unknown_vehicle:
+    enabled: true
+    severity: medium
+
+  low_battery:
+    enabled: true
+    threshold_pct: 20.0
+    severity: high
+
+  signal_loss:
+    enabled: true
+    max_gap_s: 10.0
+    min_signal_pct: 5.0
+    severity: critical
+
+  altitude_breach:
+    enabled: true
+    min_altitude_m: 3.0
+    max_altitude_m: 50.0
+    severity: high
+
+  gps_jump:
+    enabled: true
+    max_speed_mps: 25.0
+    severity: medium
