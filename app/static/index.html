@@ -3,7 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Drone Security Analyst Agent</title>
+  <title>Drone Security Analyst Agent — Autonomous Patrol Console</title>
+  <meta name="description" content="Autonomous drone security analyst console with deterministic YAML alerting, coverage-aware entity memory, SQLite FTS5 frame search, and cited LangGraph Q&A." />
+  <link rel="canonical" href="https://drone-security-analyst-flj4.onrender.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://drone-security-analyst-flj4.onrender.com/" />
+  <meta property="og:title" content="Drone Security Analyst Agent — Autonomous Patrol Console" />
+  <meta property="og:description" content="Deterministic YAML security rules, coverage-aware entity tracking, and cited LangGraph Q&A over drone video and telemetry." />
+  <meta property="og:image" content="https://drone-security-analyst-flj4.onrender.com/keyframes/rc_001.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -59,14 +66,14 @@
     ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
   </style>
 </head>
-<body class="text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+<body style="background-color: #070b14;" class="bg-[#070b14] text-slate-100 min-h-screen font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
   <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 border-b border-white/[0.07] bg-[#070b14]/85 backdrop-blur-xl">
     <div class="max-w-[1400px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500/25 to-indigo-500/25 border border-sky-400/30 flex items-center justify-center shrink-0 shadow-lg shadow-sky-500/10">
-          <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+          <svg class="w-5 h-5 text-sky-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 12m-2.5 0a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0M4.5 7.5l3 3m9-3l-3 3m-9 6l3-3m9 3l-3-3M3 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M18 6a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M3 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0M18 18a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0" />
           </svg>
         </div>
@@ -77,9 +84,9 @@
       </div>
 
       <div class="flex items-center gap-2.5 shrink-0">
-        <a href="/docs" target="_blank" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/[0.08] hover:border-white/20 bg-white/[0.03] transition">
+        <a href="/docs" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 text-xs text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/[0.08] hover:border-white/20 bg-white/[0.03] transition">
           API Docs
-          <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          <svg class="w-3.5 h-3.5 opacity-60" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
         </a>
         <span id="healthBadge" class="inline-flex items-center gap-2 text-xs font-medium px-3 py-1.5 rounded-full bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -170,13 +177,16 @@
               <h2 class="text-sm font-semibold text-white">Security &amp; Safety Alerts</h2>
               <p class="text-xs text-slate-400 mt-0.5">Deterministic YAML rules raise alerts; LangGraph triage generates recommended operator actions.</p>
             </div>
-            <select id="alertStatusFilter" class="bg-slate-900/90 border border-white/10 text-xs rounded-lg px-3 py-1.5 text-slate-200 focus:outline-none focus:border-sky-400">
-              <option value="">All statuses</option>
-              <option value="open">Open only</option>
-              <option value="acknowledged">Acknowledged</option>
-              <option value="escalated">Escalated</option>
-              <option value="dismissed">Dismissed</option>
-            </select>
+            <div>
+              <label for="alertStatusFilter" class="sr-only">Filter alerts by status</label>
+              <select id="alertStatusFilter" aria-label="Filter alerts by status" class="bg-slate-900/90 border border-white/10 text-xs rounded-lg px-3 py-1.5 text-slate-200 focus:outline-none focus:border-sky-400">
+                <option value="">All statuses</option>
+                <option value="open">Open only</option>
+                <option value="acknowledged">Acknowledged</option>
+                <option value="escalated">Escalated</option>
+                <option value="dismissed">Dismissed</option>
+              </select>
+            </div>
           </div>
           <div id="alertsList" class="p-4 sm:p-5 space-y-3">
             <div class="text-xs text-slate-400">Loading alerts...</div>
@@ -195,14 +205,23 @@
             </div>
 
             <form id="filterForm" class="grid grid-cols-2 sm:grid-cols-12 gap-2">
-              <input id="filterObject" type="text" placeholder="Object (truck, car...)"
-                class="sm:col-span-3 bg-slate-950/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400" />
-              <select id="filterZone"
-                class="sm:col-span-3 bg-slate-950/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400">
-                <option value="">All zones</option>
-              </select>
-              <input id="filterQuery" type="text" placeholder="FTS5 search (F150, gate...)"
-                class="sm:col-span-3 bg-slate-950/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+              <div class="sm:col-span-3">
+                <label for="filterObject" class="sr-only">Filter frames by object</label>
+                <input id="filterObject" type="text" aria-label="Filter frames by object" placeholder="Object (truck, car...)"
+                  class="w-full bg-slate-950/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="filterZone" class="sr-only">Filter frames by zone</label>
+                <select id="filterZone" aria-label="Filter frames by zone"
+                  class="w-full bg-slate-950/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-sky-400">
+                  <option value="">All zones</option>
+                </select>
+              </div>
+              <div class="sm:col-span-3">
+                <label for="filterQuery" class="sr-only">Full-text search frames</label>
+                <input id="filterQuery" type="text" aria-label="Full-text search frames" placeholder="FTS5 search (F150, gate...)"
+                  class="w-full bg-slate-950/80 border border-white/10 rounded-lg px-3 py-1.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+              </div>
               <div class="col-span-2 sm:col-span-3 flex gap-1.5">
                 <button type="submit" class="flex-1 bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-semibold rounded-lg px-3 py-1.5 transition">Filter</button>
                 <button type="button" id="clearFiltersBtn" class="bg-white/[0.06] hover:bg-white/[0.12] text-slate-300 text-xs rounded-lg px-3 py-1.5 transition">Reset</button>
@@ -243,7 +262,7 @@
               </div>
             </div>
             <div class="p-4 sm:p-5">
-              <svg id="zoneMapSvg" viewBox="0 0 560 270" class="w-full h-[260px] rounded-xl border border-white/[0.06] bg-[#060a12]"></svg>
+              <svg id="zoneMapSvg" role="img" aria-label="Property security zones and drone patrol path map" viewBox="0 0 560 270" class="w-full h-[260px] rounded-xl border border-white/[0.06] bg-[#060a12]"></svg>
               <div class="flex flex-wrap items-center gap-5 text-xs text-slate-400 mt-3 px-1">
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span> Patrol Zone</span>
                 <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Restricted Zone</span>
@@ -339,7 +358,7 @@
           <div class="px-4 py-3.5 border-b border-white/[0.06] flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
               <div class="w-7 h-7 rounded-lg bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
-                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                 </svg>
               </div>
@@ -371,7 +390,8 @@
 
           <!-- Input Bar -->
           <form id="askForm" class="p-3 border-t border-white/[0.06] bg-slate-950/60 flex gap-2">
-            <input id="askInput" type="text" required minlength="2" maxlength="500"
+            <label for="askInput" class="sr-only">Ask the AI security analyst a question</label>
+            <input id="askInput" type="text" required minlength="2" maxlength="500" aria-label="Ask the AI security analyst a question"
               placeholder="Ask about events, visits, or alerts..."
               class="flex-1 bg-slate-900/90 border border-white/10 rounded-xl px-3.5 py-2 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400 transition" />
             <button id="askBtn" type="submit"
@@ -390,7 +410,7 @@
     <div class="max-w-4xl w-full glass-card rounded-2xl overflow-hidden shadow-2xl" onclick="event.stopPropagation()">
       <div class="px-5 py-3 border-b border-white/10 flex items-center justify-between">
         <span id="modalTitle" class="text-xs font-mono text-sky-300">Frame</span>
-        <button type="button" onclick="closeModal()" class="text-slate-400 hover:text-white text-lg leading-none px-2">&times;</button>
+        <button type="button" onclick="closeModal()" aria-label="Close frame preview" class="text-slate-400 hover:text-white text-lg leading-none px-2">&times;</button>
       </div>
       <img id="modalImg" src="" alt="Keyframe" class="w-full max-h-[75vh] object-contain bg-black" />
       <div id="modalCaption" class="px-5 py-3.5 text-xs text-slate-200 border-t border-white/10"></div>
