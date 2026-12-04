@@ -1,6 +1,6 @@
 # Evaluation Results (Measured)
 
-**Generated (UTC):** 2026-12-03T22:24:25Z
+**Generated (UTC):** 2026-12-04T12:09:57Z
 
 ## 1. Deterministic Rules (Specification Validation)
 > Rule results on labelled scripted scenarios verify correctness against the specification, not real-world field accuracy.
@@ -29,7 +29,7 @@
 | Positive questions passed | 7/7 |
 | Negative rejection ("Not found in the log.") | 3/3 |
 | Frame citation validity (positives) | 100.0% |
-| Average latency | 4.27 ms |
+| Average latency | 3.15 ms |
 
 ## 5. Perception Cost Cascade
 | Metric | Measured Value |

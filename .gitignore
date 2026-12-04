@@ -7,3 +7,4 @@ data/clip_cache/*
 *.mp4
 *.mov
 .pytest_cache/
+.vscode/

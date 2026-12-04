@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-03T22:24:25Z",
+  "generated_utc": "2026-12-04T12:09:57Z",
   "rules": {
     "note": "Rule results on labelled scripted scenarios verify correctness against the specification, not real-world field accuracy.",
     "scenarios_tested": 6,
@@ -105,7 +105,7 @@
     "negative_rejection": "3/3",
     "citation_accuracy": 1.0,
     "fallback_used_count": 7,
-    "avg_latency_ms": 4.27,
+    "avg_latency_ms": 3.15,
     "details": [
       {
         "id": "Q1",
@@ -121,7 +121,7 @@
           "rc_022"
         ],
         "used_fallback": true,
-        "latency_ms": 5.7,
+        "latency_ms": 5.67,
         "answer_preview": "Found 5 matching frame(s): [tt_001] 11:50 IST (main_gate): Frame 1: Blue Ford F150 truck arriving at main gate at 11:50. | [tt_002] 11:50 IST (garage): Frame 2:"
       },
       {
@@ -137,7 +137,7 @@
           "tt_007"
         ],
         "used_fallback": true,
-        "latency_ms": 4.67,
+        "latency_ms": 3.52,
         "answer_preview": "Found 4 matching frame(s): [tt_001] 11:50 IST (main_gate): Frame 1: Blue Ford F150 truck arriving at main gate at 11:50. | [tt_002] 11:50 IST (garage): Frame 2:"
       },
       {
@@ -155,8 +155,8 @@
           "ml_006"
         ],
         "used_fallback": true,
-        "latency_ms": 4.21,
-        "answer_preview": "Alert (HIGH / after_hours_person): After-hours Black person detected at main_gate, 23:59. [ml_001] Action: Why it matters: HIGH after hours person triggered at "
+        "latency_ms": 2.86,
+        "answer_preview": "Alert (HIGH / after_hours_person): After-hours Person in black clothing detected at main_gate, 23:59. [ml_001] Action: Why it matters: HIGH after hours person t"
       },
       {
         "id": "Q4",
@@ -168,7 +168,7 @@
           "tt_007"
         ],
         "used_fallback": true,
-        "latency_ms": 4.42,
+        "latency_ms": 3.13,
         "answer_preview": "Found 1 matching frame(s): [tt_007] 12:00 IST (garage): Blue Ford F150 spotted at garage, 12:00."
       },
       {
@@ -183,7 +183,7 @@
           "nd_004"
         ],
         "used_fallback": true,
-        "latency_ms": 3.8,
+        "latency_ms": 2.59,
         "answer_preview": "Detected objects in the log: grey person (2 sightings, [nd_002], [nd_003]); white Toyota Corolla car (1 sightings, [nd_004])."
       },
       {
@@ -196,7 +196,7 @@
           "nd_004"
         ],
         "used_fallback": true,
-        "latency_ms": 5.08,
+        "latency_ms": 3.63,
         "answer_preview": "Found 1 matching frame(s): [nd_004] 10:01 IST (garage): Frame 4: White Toyota Corolla parked at garage. Entity White Toyota Corolla (normal_day_car_002): 1 visi"
       },
       {
@@ -214,7 +214,7 @@
           "ml_006"
         ],
         "used_fallback": true,
-        "latency_ms": 3.3,
+        "latency_ms": 2.47,
         "answer_preview": "Found 6 matching frame(s): [ml_001] 23:59 IST (main_gate): Frame 1: Person in black hoodie standing near main gate at 23:59. | [ml_002] 23:59 IST (main_gate): F"
       },
       {
@@ -225,7 +225,7 @@
         "passed": true,
         "cited_frames": [],
         "used_fallback": false,
-        "latency_ms": 4.62,
+        "latency_ms": 2.92,
         "answer_preview": "Not found in the log."
       },
       {
@@ -236,7 +236,7 @@
         "passed": true,
         "cited_frames": [],
         "used_fallback": false,
-        "latency_ms": 3.77,
+        "latency_ms": 2.42,
         "answer_preview": "Not found in the log."
       },
       {
@@ -247,7 +247,7 @@
         "passed": true,
         "cited_frames": [],
         "used_fallback": false,
-        "latency_ms": 3.16,
+        "latency_ms": 2.25,
         "answer_preview": "Not found in the log."
       }
     ]
