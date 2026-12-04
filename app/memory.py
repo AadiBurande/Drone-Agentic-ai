@@ -41,6 +41,10 @@ def build_entity_label(
         parts = [p for p in [colour_str, type_str, f"(likely {clean_make})"] if p]
         return " ".join(parts)
 
+    if type_str == "person" and colour_str:
+        # The colour is the clothing colour; never print it as if it described the person.
+        return f"Person in {colour_str.lower()} clothing"
+
     parts = [p for p in [colour_str, type_str] if p]
     return " ".join(parts)
 
